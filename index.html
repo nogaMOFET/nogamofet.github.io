@@ -280,11 +280,12 @@ footer img{height:42px;margin:0 auto 12px;opacity:.85}
 }
 @media (max-width:760px){
   section{padding:84px 0}
-  .nav .wrap{flex-wrap:wrap;row-gap:4px;min-height:0;padding-block:8px}
-  .nav__logo img{height:36px}
-  .nav__links{order:3;width:100%;justify-content:space-between;gap:0;overflow-x:auto;scrollbar-width:none}
+  .nav .wrap{flex-wrap:nowrap;gap:10px;min-height:62px;padding-inline:14px}
+  .nav__logo{flex:none}
+  .nav__logo img{height:34px}
+  .nav__links{flex:1;min-width:0;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18px);mask-image:linear-gradient(90deg,transparent,#000 18px)}
   .nav__links::-webkit-scrollbar{display:none}
-  .nav__links a{padding:6px 7px;font-size:13.5px;white-space:nowrap}
+  .nav__links a{padding:7px 11px;font-size:14px;white-space:nowrap}
   .nav .btn--small{display:none}
   .grid4{grid-template-columns:1fr}
   .contact-grid{grid-template-columns:1fr}
@@ -664,11 +665,18 @@ footer img{height:42px;margin:0 auto 12px;opacity:.85}
 
   // active nav link
   const secs = ['home','about','services','work','contact','faq'].map(id => document.getElementById(id));
+  let lastSec = null;
   addEventListener('scroll', () => {
     const y = scrollY + innerHeight * .35;
     let cur = secs[0];
     secs.forEach(s => { if (s.offsetTop <= y) cur = s; });
+    if (cur === lastSec) return; lastSec = cur;
     links.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id));
+    const act = links.querySelector('a.active');
+    if (act && links.scrollWidth > links.clientWidth) {
+      const lr = links.getBoundingClientRect(), ar = act.getBoundingClientRect();
+      links.scrollBy({ left: (ar.left + ar.width / 2) - (lr.left + lr.width / 2), behavior: 'smooth' });
+    }
   }, { passive: true });
 
   // cursor sparkles (desktop only)
