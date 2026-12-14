@@ -50,7 +50,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .bg-blobs span:nth-child(2){width:42vw;height:42vw;background:#DDBB98;bottom:-18vw;right:-12vw;animation-delay:-8s}
 .bg-blobs span:nth-child(3){width:26vw;height:26vw;background:#EFE2D2;top:40%;left:42%;animation-delay:-14s}
 .bg-blobs span:nth-child(4){width:22vw;height:22vw;background:#D2AE8C;top:14%;right:-6%;opacity:.28;animation-delay:-4s}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .18 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(assets/grain.png) 0 0/180px 180px;opacity:.55}
 @keyframes drift{to{transform:translate(6vw,4vw) scale(1.12)}}
 
 /* ---------- nav ---------- */
@@ -310,6 +310,9 @@ footer img{height:42px;margin:0 auto 12px;opacity:.85}
   .hero__tag .mark::after{transform:none}
   .hero__tag .w>span{transform:none;filter:none;opacity:1}
 }
+/* matte grain on cards */
+.card,.svc--light,.who,.contact-card,.testi,.step,.faq__item,.logos__track li,.btn--light,.filter:not(.on):not(:hover){background-image:url(assets/grain-soft.png);background-size:180px 180px}
+.hero__card{background:url(assets/grain-soft.png) 0 0/180px 180px,linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,.12))}
 </style>
 </head>
 <body>
